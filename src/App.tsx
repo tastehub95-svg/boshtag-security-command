@@ -1,8 +1,10 @@
+import type { ReactNode } from 'react'
+
 type IconName = 'overview' | 'activity' | 'incident' | 'network' | 'vulnerability' | 'reports' | 'settings'
 
 function Icon({ name, size = 18 }: { name: IconName | 'search' | 'bell' | 'arrow' | 'shield' | 'globe' | 'pulse' | 'check' | 'dots'; size?: number }) {
   const shared = { width: size, height: size, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.7, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const, 'aria-hidden': true as const }
-  const paths: Record<string, React.ReactNode> = {
+  const paths: Record<string, ReactNode> = {
     overview: <><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/></>,
     activity: <><path d="M3 12h4l3-8 4 16 3-8h4"/></>,
     incident: <><path d="M12 3 3.8 18a2 2 0 0 0 1.7 3h13a2 2 0 0 0 1.7-3L12 3Z"/><path d="M12 9v4m0 4h.01"/></>,
@@ -70,7 +72,7 @@ function App() {
 
           <section className="metrics-grid" aria-label="Security metrics">
             <article className="metric-card"><div className="metric-top"><span>THREATS DETECTED</span><span className="metric-icon cyan"><Icon name="activity"/></span></div><div className="metric-value">1,284</div><div className="metric-foot"><span className="trend up">↗ 12.8%</span><span>vs. previous period</span><div className="sparkline cyan-line"><i/><i/><i/><i/><i/><i/><i/><i/></div></div></article>
-            <article className="metric-card"><div className="metric-top"><span>OPEN INCIDENTS</span><span className="metric-icon amber"><Icon name="incident"/></span></div><div className="metric-value">12 <small className="value-context">of 18</small></div><div className="metric-foot"><span class="trend down">↘ 4.2%</span><span>vs. previous period</span><div className="sparkline amber-line"><i/><i/><i/><i/><i/><i/><i/><i/></div></div></article>
+            <article className="metric-card"><div className="metric-top"><span>OPEN INCIDENTS</span><span className="metric-icon amber"><Icon name="incident"/></span></div><div className="metric-value">12 <small className="value-context">of 18</small></div><div className="metric-foot"><span className="trend down">↘ 4.2%</span><span>vs. previous period</span><div className="sparkline amber-line"><i/><i/><i/><i/><i/><i/><i/><i/></div></div></article>
             <article className="metric-card"><div className="metric-top"><span>ASSETS PROTECTED</span><span className="metric-icon green"><Icon name="shield"/></span></div><div className="metric-value">98.6<span className="value-unit">%</span></div><div className="metric-foot"><span className="trend up">↗ 1.3%</span><span>vs. previous period</span><div className="sparkline green-line"><i/><i/><i/><i/><i/><i/><i/><i/></div></div></article>
             <article className="metric-card"><div className="metric-top"><span>RISK SCORE</span><span className="metric-icon purple"><Icon name="pulse"/></span></div><div className="metric-value">24<span className="value-context risk-label">LOW RISK</span></div><div className="risk-bar"><i/></div><div className="risk-labels"><span>LOW</span><span>MODERATE</span><span>HIGH</span><span>CRITICAL</span></div></article>
           </section>
